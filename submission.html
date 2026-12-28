@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goodwork | Submission notes</title>
+<meta name="description" content="Submission notes for Goodwork: why the nonprofit launch board was built with MiniMax Code.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#174c3a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f3f0e8;
+    --card: #fffdf8;
+    --card-bright: #fffefb;
+    --evergreen: #174c3a;
+    --evergreen-deep: #10382b;
+    --evergreen-tint: #e9f1eb;
+    --persimmon: #ef6a4c;
+    --persimmon-deep: #b9472f;
+    --persimmon-ink: #9c3823;
+    --persimmon-wash: #fdeae3;
+    --chartreuse: #dcef9a;
+    --chartreuse-wash: #f2f7dd;
+    --chartreuse-ink: #4b5a12;
+    --line: #d9ded2;
+    --line-strong: #b8c3b7;
+    --ink: #174c3a;
+    --ink-soft: #3f5a4e;
+    --ink-muted: #647668;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image: radial-gradient(760px 420px at 108% -6%, rgba(220, 239, 154, .28), transparent 62%);
+    background-repeat: no-repeat;
+    -webkit-font-smoothing: antialiased;
+  }
+  p { margin: 0; }
+  a { color: var(--evergreen); }
+  :focus-visible { outline: 3px solid var(--evergreen); outline-offset: 2px; border-radius: 8px; }
+
+  .skip-link {
+    position: absolute;
+    top: -70px;
+    left: 16px;
+    z-index: 40;
+    padding: 9px 15px;
+    border-radius: 10px;
+    background: var(--evergreen);
+    color: var(--card);
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 12px; }
+
+  .ribbon { height: 5px; background: linear-gradient(90deg, var(--evergreen) 0 55%, var(--chartreuse) 55% 78%, var(--persimmon) 78% 100%); }
+
+  .masthead {
+    width: min(900px, calc(100% - 36px));
+    margin: 0 auto;
+    padding: 24px 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; text-decoration: none; }
+  .brand-mark { flex: none; width: 44px; height: 44px; display: block; }
+  .brand-title {
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .brand-work { color: var(--persimmon); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font: inherit;
+    font-size: .94rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--evergreen); color: var(--card); }
+  .btn-primary:hover { background: var(--evergreen-deep); }
+  .btn-outline { background: var(--card-bright); border-color: var(--line-strong); color: var(--ink); }
+  .btn-outline:hover { border-color: var(--ink-soft); }
+
+  .case-wrap {
+    width: min(900px, calc(100% - 36px));
+    margin: 0 auto;
+    padding: 4px 0 44px;
+    display: grid;
+    gap: 18px;
+  }
+
+  .case-intro {
+    padding: 26px 26px 24px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: 0 14px 34px rgba(23, 76, 58, .10);
+  }
+  .case-intro h1 {
+    margin: 0 0 12px;
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 4.4vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+  .case-intro h1 em { font-style: italic; color: var(--persimmon-deep); }
+  .lede { margin: 0 0 16px; font-size: 1rem; color: var(--ink-soft); }
+  .lede strong { color: var(--ink); }
+
+  .case-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 16px; }
+
+  .case-urls {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card-bright);
+  }
+  .case-url-row { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+  .case-url-label {
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .case-url-row a {
+    font-size: .85rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    text-underline-offset: 3px;
+  }
+
+  .case-facts { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+  .case-facts li {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--evergreen-tint);
+    color: var(--ink-soft);
+    font-size: .76rem;
+    font-weight: 700;
+  }
+
+  .case-panel {
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: 0 10px 26px rgba(23, 76, 58, .07);
+    overflow: hidden;
+  }
+  .case-section { padding: 22px 26px; }
+  .case-section + .case-section { border-top: 1px solid var(--line); }
+  .case-section h2 {
+    margin: 0 0 9px;
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 3vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -.015em;
+    overflow-wrap: anywhere;
+  }
+  .case-section p { margin: 0 0 10px; font-size: .95rem; line-height: 1.6; color: var(--ink-soft); }
+  .case-section p:last-child { margin-bottom: 0; }
+  .case-section strong { color: var(--ink); }
+
+  .try-list { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 8px; }
+  .try-list li {
+    position: relative;
+    counter-increment: step;
+    padding: 11px 13px 11px 44px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card-bright);
+    font-size: .92rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .try-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 12px;
+    top: 11px;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #d2dd9f;
+    border-radius: 7px;
+    background: var(--chartreuse-wash);
+    color: var(--chartreuse-ink);
+    font-size: .72rem;
+    font-weight: 800;
+  }
+  .try-list strong { color: var(--ink); }
+
+  .privacy-box {
+    margin-top: 10px;
+    padding: 13px 15px;
+    border: 1px solid #d2dc9e;
+    border-radius: 14px;
+    background: var(--chartreuse-wash);
+  }
+  .privacy-box p { margin: 0; font-size: .9rem; line-height: 1.6; color: var(--ink-soft); }
+
+  .site-foot {
+    width: min(900px, calc(100% - 36px));
+    margin: 0 auto;
+    padding: 18px 0 36px;
+    border-top: 1px solid var(--line-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px 24px;
+    font-size: .85rem;
+    color: var(--ink-soft);
+  }
+  .foot-copy { display: flex; flex-direction: column; gap: 3px; }
+  .foot-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--evergreen);
+    font-weight: 800;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(23, 76, 58, .35);
+    padding-bottom: 1px;
+  }
+  .foot-link:hover { color: var(--persimmon-ink); border-color: var(--persimmon); }
+
+  @media (max-width: 640px) {
+    .masthead, .case-wrap, .site-foot { width: calc(100% - 28px); }
+    .case-intro, .case-section { padding: 20px 18px; }
+    .case-actions .btn { flex: 1 1 auto; }
+    .try-list li { padding-left: 42px; }
+  }
+  @media (max-width: 380px) {
+    .brand-title { font-size: 1.6rem; }
+    .masthead .btn { padding: 9px 12px; font-size: .86rem; }
+    .case-actions .btn { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ribbon" aria-hidden="true"></div>
+
+<header class="masthead">
+  <a class="brand" href="index.html" aria-label="Goodwork home">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <rect width="64" height="64" rx="15" fill="#174c3a"/>
+      <rect x="28" y="12" width="24" height="31" rx="6" fill="#dcef9a"/>
+      <rect x="12" y="20" width="27" height="32" rx="6" fill="#fffdf8"/>
+      <path d="M19.5 36.5l4.5 4.5 8.5-10" fill="none" stroke="#ef6a4c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="brand-title"><span class="brand-good">Good</span><span class="brand-work">work</span></span>
+  </a>
+  <a class="btn btn-primary" href="index.html">Open Goodwork</a>
+</header>
+
+<main class="case-wrap" id="main">
+  <section class="case-intro" aria-labelledby="caseTitle">
+    <h1 id="caseTitle">One calm launch board for a <em>charity website backlog.</em></h1>
+    <p class="lede">Built with <strong>MiniMax Code</strong> for <strong>RonnyHe's MiniMax Code Christmas community showcase</strong>.</p>
+    <div class="case-actions">
+      <a class="btn btn-primary" href="https://aariv.xyz/goodwork/" target="_blank" rel="noopener noreferrer">Open live demo</a>
+      <a class="btn btn-outline" href="https://github.com/draarivpatel-ui/goodwork" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+    </div>
+    <div class="case-urls" aria-label="Project links">
+      <div class="case-url-row">
+        <span class="case-url-label">Live</span>
+        <a href="https://aariv.xyz/goodwork/" target="_blank" rel="noopener noreferrer">https://aariv.xyz/goodwork/</a>
+      </div>
+      <div class="case-url-row">
+        <span class="case-url-label">Source</span>
+        <a href="https://github.com/draarivpatel-ui/goodwork" target="_blank" rel="noopener noreferrer">https://github.com/draarivpatel-ui/goodwork</a>
+      </div>
+      <div class="case-url-row">
+        <span class="case-url-label">Blank</span>
+        <a href="blank.html">blank.html, the same product with an empty workspace</a>
+      </div>
+    </div>
+    <ul class="case-facts" aria-label="At a glance">
+      <li>Five fictional demo projects</li>
+      <li>No account or backend</li>
+      <li>Static files only</li>
+    </ul>
+  </section>
+
+  <div class="case-panel">
+    <section class="case-section" aria-labelledby="problemTitle">
+      <h2 id="problemTitle">The backlog lived in chat, spreadsheets, and memory.</h2>
+      <p>A charity website backlog arrived from many people at once, and every request ended up with no single home. Those requests were scattered across chat, spreadsheets, and memory.</p>
+      <p>It was hard to tell what was due, what was waiting on a client, and what still needed mobile testing or sign-off. Goodwork gives every project one status, deadline, next step, and launch checklist, so the most urgent work is always visible first.</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="demoTitle">
+      <h2 id="demoTitle">The public board opens already populated.</h2>
+      <p>The demo uses five fictional nonprofits covering planning, in-progress, review, overdue, due-today, and completed work. The page is already populated when it loads, so there is no setup step, sign-in, or import before you try it.</p>
+      <p>The next-best-action callout ranks active work by urgency, and every card carries a launch checklist that persists in the browser.</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="tryTitle">
+      <h2 id="tryTitle">A short path through the product.</h2>
+      <ol class="try-list">
+        <li>Open the overdue donation project from the <strong>next-best-action</strong> callout, open its <strong>launch check</strong>, change a box, save, and reload. The change stays.</li>
+        <li>Complete a project and reopen it. Reopening restores its previous active status.</li>
+        <li>Delete a project, wait a few seconds, then choose <strong>Undo</strong>. Dismiss also clears the bar.</li>
+        <li>Filter by <strong>Active</strong> or <strong>Completed</strong>, then try all three sorts.</li>
+        <li>Choose <strong>Reset demo</strong> to bring back the original five-project showcase.</li>
+      </ol>
+    </section>
+
+    <section class="case-section" aria-labelledby="privacyTitle">
+      <h2 id="privacyTitle">Fiction in the demo, authorship in the notes.</h2>
+      <div class="privacy-box">
+        <p>The public app contains no personal profile and no real charity records. The X post and these notes carry the authorship. The five demo charities are fictional and are not claimed as real clients; real charity deadlines motivated the product but stay out of the demo data. Workspace data stays in the browser using localStorage.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-copy">
+    <p>Goodwork keeps this workspace in your browser.</p>
+    <p>Demo projects and clients are fictional.</p>
+  </div>
+  <a class="foot-link" href="index.html">Back to the board</a>
+</footer>
+</body>
+</html>
